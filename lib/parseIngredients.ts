@@ -56,6 +56,22 @@ const PROCESSED_MEAT_MARKERS = [
   "bacon", "ham", "salami", "pepperoni", "chorizo", "sausage",
 ];
 
+// High PUFA oils (seed/vegetable oils) - metabolic health concern
+const PUFA_OILS = [
+  "sunflower oil",
+  "safflower oil",
+  "corn oil",
+  "soybean oil",
+  "soy oil",
+  "cottonseed oil",
+  "grapeseed oil",
+  "canola oil",
+  "rapeseed oil",
+  "vegetable oil",
+  "palm oil", // high in processing concerns
+  "margarine",
+];
+
 /**
  * Parse ingredients text and extract features
  */
@@ -116,6 +132,14 @@ export function parseIngredients(ingredientsText: string) {
     }
   }
 
+  // Detect PUFA oils (seed/vegetable oils)
+  const detectedPufaOils: string[] = [];
+  for (const oil of PUFA_OILS) {
+    if (normalized.includes(oil)) {
+      detectedPufaOils.push(oil);
+    }
+  }
+
   // Extract E-numbers using regex
   const eNumbers = ingredientsText.match(/\b[Ee]\d{3,4}[a-z]?\b/g) || [];
   const detectedAdditives = [...new Set(eNumbers.map((e) => e.toLowerCase()))];
@@ -127,9 +151,11 @@ export function parseIngredients(ingredientsText: string) {
     detectedSweeteners,
     detectedUpfMarkers,
     detectedAdditives,
+    detectedPufaOils,
     emulsifierDetected: detectedEmulsifiers.length > 0,
     sweetenerDetected: detectedSweeteners.length > 0,
     upfMarkersDetected: detectedUpfMarkers.length > 0,
+    pufaOilDetected: detectedPufaOils.length > 0,
     processedMeatHint,
     additiveCount: detectedAdditives.length,
   };

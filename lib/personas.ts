@@ -16,6 +16,7 @@ export function generatePersonaTakes(analysis: AnalysisResult): PersonaResult {
     sportsNutritionist(analysis),
     gutMicrobiomeNerd(analysis),
     upfSceptic(analysis),
+    metabolicHealth(analysis),
   ];
 
   const summary = generateSummary(analysis);
@@ -310,6 +311,80 @@ function upfSceptic(analysis: AnalysisResult): PersonaTake {
     personaId: "upf-sceptic",
     personaName: "UPF Sceptic",
     icon: "🥬",
+    take,
+    whyFlags,
+  };
+}
+
+/**
+ * PERSONA 7: Metabolic Health Advocate (Ray Peat-inspired)
+ */
+function metabolicHealth(analysis: AnalysisResult): PersonaTake {
+  const { features, hasIngredients, hasNutrition, nutriments } = analysis;
+  const whyFlags: string[] = [];
+  let take = "";
+
+  if (!hasIngredients && !hasNutrition) {
+    take = "Need ingredients list to assess PUFA content and metabolic impact.";
+    whyFlags.push("Missing ingredients and nutrition data");
+  } else {
+    const concerns: string[] = [];
+    const positives: string[] = [];
+
+    // Primary concern: PUFA oils (seed/vegetable oils)
+    if (features.pufaOilDetected) {
+      concerns.push("PUFA oils");
+      whyFlags.push(
+        `Seed oils detected: ${features.detectedPufaOils.join(", ")}`
+      );
+    }
+
+    // Emulsifiers and industrial processing
+    if (features.emulsifierDetected) {
+      concerns.push("emulsifiers");
+      whyFlags.push(`Emulsifiers: ${features.detectedEmulsifiers.join(", ")}`);
+    }
+
+    // Excessive fiber is viewed skeptically
+    if (features.fibreTier === "high") {
+      whyFlags.push("Fibre: high (may be irritating for some)");
+    }
+
+    // Saturated fat is NOT a concern in this framework
+    if (
+      features.saturatedFatTier === "low" &&
+      !features.pufaOilDetected &&
+      hasIngredients
+    ) {
+      positives.push("low PUFA");
+      whyFlags.push("Low saturated fat, no seed oils detected");
+    }
+
+    // Simple ingredients are valued
+    if (
+      features.ingredientCount &&
+      features.ingredientCount <= 5 &&
+      !features.pufaOilDetected
+    ) {
+      positives.push("simple composition");
+      whyFlags.push(`Ingredient count: ${features.ingredientCount}`);
+    }
+
+    // Construct the take
+    if (concerns.length > 0) {
+      take = `Contains ${concerns.join(" and ")} – may stress metabolism. Seek cleaner alternatives.`;
+    } else if (positives.length > 0) {
+      take = `Clean profile: ${positives.join(", ")}. Supports metabolic function.`;
+    } else {
+      take = "Moderate composition. No major PUFA concerns, no major metabolic red flags.";
+      whyFlags.push("No seed oils detected", "Moderate processing level");
+    }
+  }
+
+  return {
+    personaId: "metabolic-health",
+    personaName: "Metabolic Health Advocate",
+    icon: "🔥",
     take,
     whyFlags,
   };

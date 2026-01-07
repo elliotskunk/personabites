@@ -84,4 +84,30 @@ describe("parseIngredients", () => {
     expect(result.allergens).toContain("gluten");
     expect(result.allergens).toContain("soy");
   });
+
+  it("should detect PUFA oils (seed oils)", () => {
+    const result = parseIngredients(
+      "Water, wheat flour, sunflower oil, canola oil, sugar"
+    );
+
+    expect(result.pufaOilDetected).toBe(true);
+    expect(result.detectedPufaOils).toContain("sunflower oil");
+    expect(result.detectedPufaOils).toContain("canola oil");
+  });
+
+  it("should detect vegetable oil as PUFA", () => {
+    const result = parseIngredients("Flour, water, vegetable oil, salt");
+
+    expect(result.pufaOilDetected).toBe(true);
+    expect(result.detectedPufaOils).toContain("vegetable oil");
+  });
+
+  it("should not flag PUFA when using other fats", () => {
+    const result = parseIngredients(
+      "Milk, butter, cream, coconut oil, olive oil"
+    );
+
+    expect(result.pufaOilDetected).toBe(false);
+    expect(result.detectedPufaOils).toHaveLength(0);
+  });
 });

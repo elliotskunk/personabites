@@ -47,7 +47,7 @@ npm test
 2. **Photo Ingredients** – OCR extraction with Tesseract.js
 3. **Nutrition Table (Beta)** – Experimental OCR for nutrition facts
 
-### Six Health Personas
+### Seven Health Personas
 
 Each persona provides 1-2 line takes (max 240 chars) based on deterministic analysis:
 
@@ -59,6 +59,7 @@ Each persona provides 1-2 line takes (max 240 chars) based on deterministic anal
 | **Sports Nutritionist** | 💪 | Protein, energy density, timing hints |
 | **Gut Microbiome Nerd** | 🦠 | Fibre, emulsifiers, sweeteners, diversity |
 | **UPF Sceptic** | 🥬 | Ingredient count, additives, processing markers |
+| **Metabolic Health Advocate** | 🔥 | PUFA oils (seed oils), emulsifiers, simple ingredients |
 
 ## 🧠 How Analysis Works
 
@@ -75,6 +76,7 @@ Computes deterministic flags from raw data:
 - Ingredient count
 - Additive/E-number detection
 - Emulsifiers, sweeteners, UPF markers
+- PUFA oils detection (seed/vegetable oils)
 - Allergen detection
 - Processed meat hints
 

@@ -57,6 +57,7 @@ export interface FeatureFlags {
   emulsifierDetected: boolean;
   sweetenerDetected: boolean;
   upfMarkersDetected: boolean;
+  pufaOilDetected: boolean;
   processedMeatHint: boolean;
 
   // Allergens detected
@@ -67,6 +68,7 @@ export interface FeatureFlags {
   detectedEmulsifiers: string[];
   detectedSweeteners: string[];
   detectedUpfMarkers: string[];
+  detectedPufaOils: string[];
 }
 
 export interface PersonaTake {
@@ -90,4 +92,5 @@ export type PersonaId =
   | "hypertension-focused"
   | "sports-nutritionist"
   | "gut-microbiome"
-  | "upf-sceptic";
+  | "upf-sceptic"
+  | "metabolic-health";

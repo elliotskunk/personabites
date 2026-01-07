@@ -57,11 +57,11 @@ export default function HomePage() {
             <div className="flex items-start gap-3">
               <span className="text-2xl">🩺</span>
               <div>
-                <strong>6 Health Personas</strong>
+                <strong>7 Health Personas</strong>
                 <p className="text-sm">
                   Get takes from Evidence Pragmatist, Diabetes-Focused,
-                  Hypertension, Sports Nutritionist, Gut Microbiome, and UPF
-                  Sceptic perspectives.
+                  Hypertension, Sports Nutritionist, Gut Microbiome, UPF
+                  Sceptic, and Metabolic Health Advocate perspectives.
                 </p>
               </div>
             </div>

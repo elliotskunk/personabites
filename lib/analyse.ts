@@ -25,12 +25,14 @@ export function analyseProduct(
     emulsifierDetected: false,
     sweetenerDetected: false,
     upfMarkersDetected: false,
+    pufaOilDetected: false,
     processedMeatHint: false,
     allergens: [],
     detectedAdditives: [],
     detectedEmulsifiers: [],
     detectedSweeteners: [],
     detectedUpfMarkers: [],
+    detectedPufaOils: [],
   };
 
   // Analyse nutrients if available
@@ -78,9 +80,11 @@ export function analyseProduct(
     features.detectedEmulsifiers = parsed.detectedEmulsifiers;
     features.detectedSweeteners = parsed.detectedSweeteners;
     features.detectedUpfMarkers = parsed.detectedUpfMarkers;
+    features.detectedPufaOils = parsed.detectedPufaOils;
     features.emulsifierDetected = parsed.emulsifierDetected;
     features.sweetenerDetected = parsed.sweetenerDetected;
     features.upfMarkersDetected = parsed.upfMarkersDetected;
+    features.pufaOilDetected = parsed.pufaOilDetected;
     features.processedMeatHint = parsed.processedMeatHint;
   }
 
